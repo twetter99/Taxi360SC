@@ -1,13 +1,15 @@
+
 "use client"
 
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"
-import { PanelLeft } from "lucide-react"
+import { ChevronDown, PanelLeft } from "lucide-react"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
@@ -498,17 +500,45 @@ const SidebarMenu = React.forwardRef<
 ))
 SidebarMenu.displayName = "SidebarMenu"
 
+
+const SidebarMenuItemContext = React.createContext<{
+  open: boolean
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>
+} | null>(null)
+
+function useSidebarMenuItem() {
+    const context = React.useContext(SidebarMenuItemContext)
+    if (context === null) {
+        throw new Error(
+        "useSidebarMenuItem must be used within a SidebarMenuItem."
+        )
+    }
+    return context
+}
+
 const SidebarMenuItem = React.forwardRef<
   HTMLLIElement,
   React.ComponentProps<"li">
->(({ className, ...props }, ref) => (
-  <li
-    ref={ref}
-    data-sidebar="menu-item"
-    className={cn("group/menu-item relative", className)}
-    {...props}
-  />
-))
+>(({ className, ...props }, ref) => {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <SidebarMenuItemContext.Provider value={{ open, setOpen }}>
+      <Collapsible
+        asChild
+        open={open}
+        onOpenChange={setOpen}
+      >
+        <li
+          ref={ref}
+          data-sidebar="menu-item"
+          className={cn("group/menu-item relative", className)}
+          {...props}
+        />
+      </Collapsible>
+    </SidebarMenuItemContext.Provider>
+  )
+})
 SidebarMenuItem.displayName = "SidebarMenuItem"
 
 const sidebarMenuButtonVariants = cva(
@@ -538,6 +568,7 @@ const SidebarMenuButton = React.forwardRef<
   React.ComponentProps<"button"> & {
     asChild?: boolean
     isActive?: boolean
+    isCollapsible?: boolean
     tooltip?: string | React.ComponentProps<typeof TooltipContent>
   } & VariantProps<typeof sidebarMenuButtonVariants>
 >(
@@ -545,30 +576,50 @@ const SidebarMenuButton = React.forwardRef<
     {
       asChild = false,
       isActive = false,
+      isCollapsible = false,
       variant = "default",
       size = "default",
       tooltip,
       className,
+      children,
       ...props
     },
     ref
   ) => {
     const Comp = asChild ? Slot : "button"
     const { isMobile, state } = useSidebar()
-
+    const menuItem = useSidebarMenuItem()
+    
     const button = (
-      <Comp
+       <Comp
         ref={ref}
         data-sidebar="menu-button"
         data-size={size}
         data-active={isActive}
         className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
         {...props}
-      />
+      >
+        {children}
+        {isCollapsible && (
+          <ChevronDown
+            className={cn(
+              "ml-auto size-4 shrink-0 transition-transform",
+              menuItem.open && "rotate-180",
+              "group-data-[collapsible=icon]:hidden"
+            )}
+          />
+        )}
+      </Comp>
+    )
+
+    const buttonWithMaybeCollapsible = isCollapsible ? (
+      <CollapsibleTrigger asChild>{button}</CollapsibleTrigger>
+    ) : (
+      button
     )
 
     if (!tooltip) {
-      return button
+      return buttonWithMaybeCollapsible
     }
 
     if (typeof tooltip === "string") {
@@ -579,7 +630,7 @@ const SidebarMenuButton = React.forwardRef<
 
     return (
       <Tooltip>
-        <TooltipTrigger asChild>{button}</TooltipTrigger>
+        <TooltipTrigger asChild>{buttonWithMaybeCollapsible}</TooltipTrigger>
         <TooltipContent
           side="right"
           align="center"
@@ -684,19 +735,26 @@ SidebarMenuSkeleton.displayName = "SidebarMenuSkeleton"
 
 const SidebarMenuSub = React.forwardRef<
   HTMLUListElement,
-  React.ComponentProps<"ul">
->(({ className, ...props }, ref) => (
-  <ul
-    ref={ref}
-    data-sidebar="menu-sub"
-    className={cn(
-      "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5",
-      "group-data-[collapsible=icon]:hidden",
-      className
-    )}
-    {...props}
-  />
-))
+  React.ComponentProps<"ul"> & {
+    asChild?: boolean
+  }
+>(({ className, asChild, ...props }, ref) => {
+    const Comp = asChild ? Slot : "ul"
+    return (
+        <CollapsibleContent asChild>
+            <Comp
+                ref={ref}
+                data-sidebar="menu-sub"
+                className={cn(
+                "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border pl-3.5 pr-2.5 py-2",
+                "group-data-[collapsible=icon]:hidden",
+                className
+                )}
+                {...props}
+            />
+        </CollapsibleContent>
+    )
+})
 SidebarMenuSub.displayName = "SidebarMenuSub"
 
 const SidebarMenuSubItem = React.forwardRef<
@@ -722,7 +780,7 @@ const SidebarMenuSubButton = React.forwardRef<
       data-size={size}
       data-active={isActive}
       className={cn(
-        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-none ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+        "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-none ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
         "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
         size === "sm" && "text-xs",
         size === "md" && "text-sm",
@@ -761,3 +819,4 @@ export {
   SidebarTrigger,
   useSidebar,
 }
+

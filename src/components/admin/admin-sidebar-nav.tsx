@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -6,25 +7,25 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarGroup,
-  SidebarGroupLabel,
   SidebarFooter,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import { Logo } from '../logo';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
-    AreaChart, BarChart, BookUser, Car, CircleUserRound, Cog, FileText, Globe, Home, Languages, 
-    LayoutDashboard, Map, MessageSquareWarning, ShieldAlert, TrafficCone, Users 
+    BookUser, Cog, Languages, 
+    LayoutDashboard, Map, MessageSquareWarning, ShieldAlert, Users, FileText
 } from 'lucide-react';
 import { UserNav } from '../layout/user-nav';
 
 const adminNav = [
   { href: '/admin', label: 'Resumen', icon: LayoutDashboard },
   { href: '/admin/live', label: 'Mapa en Vivo', icon: Map },
-  { href: '/admin/requests', label: 'Solicitudes', icon: Car },
+  { href: '/admin/requests', label: 'Solicitudes', icon: ShieldAlert },
   { href: '/admin/users', label: 'Usuarios', icon: Users },
-  { href: '/admin/incidents', label: 'Incidencias', icon: ShieldAlert },
+  { href: '/admin/incidents', label: 'Incidencias', icon: MessageSquareWarning },
   {
     label: 'Configuración',
     icon: Cog,
@@ -35,7 +36,7 @@ const adminNav = [
   },
   { href: '/admin/content', label: 'Contenido', icon: BookUser },
   { href: '/admin/i18n', label: 'Traducciones', icon: Languages },
-  { href: '/admin/audit', label: 'Auditoría', icon: MessageSquareWarning },
+  { href: '/admin/audit', label: 'Auditoría', icon: FileText },
 ];
 
 export function AdminSidebarNav() {
@@ -64,6 +65,7 @@ export function AdminSidebarNav() {
                     <>
                      <SidebarMenuButton
                         className='justify-between'
+                        isCollapsible
                         isActive={item.subItems.some(sub => pathname.startsWith(sub.href))}
                       >
                         <div className="flex items-center gap-2">
@@ -71,6 +73,18 @@ export function AdminSidebarNav() {
                             <span>{item.label}</span>
                         </div>
                       </SidebarMenuButton>
+                      <SidebarMenuSub>
+                        {item.subItems.map(subItem => (
+                            <SidebarMenuSubItem key={subItem.href}>
+                                <SidebarMenuSubButton asChild isActive={pathname === subItem.href}>
+                                    <Link href={subItem.href}>
+                                        <subItem.icon className="h-4 w-4" />
+                                        <span>{subItem.label}</span>
+                                    </Link>
+                                </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                        ))}
+                      </SidebarMenuSub>
                     </>
                 )}
             </SidebarMenuItem>
