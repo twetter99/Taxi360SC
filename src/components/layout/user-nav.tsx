@@ -13,8 +13,10 @@ import { mockUser } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { CircleUserRound, LogOut } from 'lucide-react';
 import Link from 'next/link';
+import { useRole } from '@/context/role-context';
 
 export function UserNav() {
+  const { setRole } = useRole();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
   const userInitials = mockUser.name.split(' ').map(n => n[0]).join('');
 
@@ -40,18 +42,16 @@ export function UserNav() {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem asChild>
-            <Link href="/profile">
+            <Link href="/user/profile">
               <CircleUserRound className="mr-2 h-4 w-4" />
               <span>Perfil</span>
             </Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-            <Link href="/login">
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Cerrar Sesión</span>
-            </Link>
+        <DropdownMenuItem onClick={() => setRole(null)}>
+          <LogOut className="mr-2 h-4 w-4" />
+          <span>Cerrar Sesión</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { RoleProvider } from '@/context/role-context';
 
 export const metadata: Metadata = {
   title: 'Taxi360SC',
@@ -31,8 +32,10 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        {children}
-        <Toaster />
+        <RoleProvider>
+          {children}
+          <Toaster />
+        </RoleProvider>
       </body>
     </html>
   );

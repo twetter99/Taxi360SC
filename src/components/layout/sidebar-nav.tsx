@@ -18,17 +18,17 @@ import { UserNav } from './user-nav';
 
 const passengerNav = [
   {
-    href: '/book',
+    href: '/user/home',
     label: 'Pedir un Viaje',
     icon: Car,
   },
   {
-    href: '/history',
+    href: '/user/history',
     label: 'Historial de Viajes',
     icon: History,
   },
   {
-    href: '/profile',
+    href: '/user/profile',
     label: 'Perfil',
     icon: CircleUserRound,
   },

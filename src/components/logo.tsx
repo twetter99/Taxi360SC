@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export function Logo() {
   return (
-    <Link href="/book" className="flex items-center gap-3 group">
+    <Link href="/" className="flex items-center gap-3 group">
       <div className="w-11 h-11 bg-primary rounded-full flex items-center justify-center transition-transform group-hover:scale-110">
         <div className="relative w-8 h-8 flex items-center justify-center">
            <svg
