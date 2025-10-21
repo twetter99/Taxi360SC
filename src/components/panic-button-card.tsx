@@ -49,7 +49,7 @@ export function PanicButtonCard() {
       vehiclePlate: mockDriver.vehicle.plate,
       location: location,
       emergencyContact: {
-        name: 'Emergency Center',
+        name: 'Centro de Emergencias',
         phone: '112',
       },
     });
@@ -58,8 +58,8 @@ export function PanicButtonCard() {
 
     if (result.success) {
       toast({
-        title: 'Emergency Signal Sent',
-        description: 'Your location has been sent to the control center. Help is on the way.',
+        title: 'Señal de Emergencia Enviada',
+        description: 'Tu ubicación ha sido enviada al centro de control. La ayuda está en camino.',
         variant: 'destructive'
       });
     } else {
@@ -75,10 +75,10 @@ export function PanicButtonCard() {
     <Card className="border-destructive bg-destructive/10">
       <CardHeader>
         <CardTitle className="font-headline text-destructive">
-          Emergency Assistance
+          Asistencia de Emergencia
         </CardTitle>
         <CardDescription>
-          In case of emergency, press and hold the button below.
+          En caso de emergencia, mantén presionado el botón de abajo.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -91,22 +91,22 @@ export function PanicButtonCard() {
               <div className="flex flex-col items-center justify-center gap-2">
                 <Siren className="h-10 w-10" />
                 <span className="text-2xl font-bold tracking-wider">
-                  PANIC
+                  PÁNICO
                 </span>
               </div>
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle className='font-headline'>Confirm Emergency</AlertDialogTitle>
+              <AlertDialogTitle className='font-headline'>Confirmar Emergencia</AlertDialogTitle>
               <AlertDialogDescription>
-                This will immediately send your location and details to the control center and your emergency contacts. Are you sure you want to proceed?
+                Esto enviará inmediatamente tu ubicación y detalles al centro de control y a tus contactos de emergencia. ¿Estás seguro de que quieres continuar?
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel disabled={isSending}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel disabled={isSending}>Cancelar</AlertDialogCancel>
               <AlertDialogAction onClick={handlePanic} disabled={isSending}>
-                {isSending ? 'Sending...' : 'Confirm'}
+                {isSending ? 'Enviando...' : 'Confirmar'}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

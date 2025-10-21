@@ -39,11 +39,11 @@ export function PerformanceAnalysis() {
         <div>
           <h3 className="font-semibold">{mockDriver.name}</h3>
           <p className="text-sm text-muted-foreground">
-            Driver ID: {mockDriver.id}
+            ID de Conductor: {mockDriver.id}
           </p>
         </div>
         <Button onClick={handleAnalysis} disabled={isLoading}>
-          {isLoading ? 'Analyzing...' : 'Analyze Performance'}
+          {isLoading ? 'Analizando...' : 'Analizar Desempeño'}
         </Button>
       </div>
 
@@ -60,11 +60,11 @@ export function PerformanceAnalysis() {
         <div className="grid gap-6 md:grid-cols-2">
           <Card>
             <CardHeader>
-                <CardTitle className="text-base font-medium">Overall Sentiment</CardTitle>
+                <CardTitle className="text-base font-medium">Sentimiento General</CardTitle>
             </CardHeader>
             <CardContent>
                 <Badge variant={analysis.overallSentiment === 'positive' ? 'default' : 'secondary'} className={analysis.overallSentiment === 'positive' ? "bg-green-100 text-green-800" : "bg-orange-100 text-orange-800"}>
-                    {analysis.overallSentiment}
+                    {analysis.overallSentiment === 'positive' ? 'Positivo' : (analysis.overallSentiment === 'negative' ? 'Negativo' : 'Mixto')}
                 </Badge>
             </CardContent>
           </Card>
@@ -73,12 +73,12 @@ export function PerformanceAnalysis() {
              <CardHeader>
                 <CardTitle className="text-base font-medium flex items-center gap-2">
                     <Award className="w-5 h-5"/>
-                    Top Performer Status
+                    Estado de Mejor Desempeño
                 </CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-2xl font-bold">
-                    {analysis.isTopPerformer ? 'Yes' : 'No'}
+                    {analysis.isTopPerformer ? 'Sí' : 'No'}
                 </p>
             </CardContent>
           </Card>
@@ -87,7 +87,7 @@ export function PerformanceAnalysis() {
             <CardHeader>
                 <CardTitle className="text-base font-medium flex items-center gap-2 text-green-600">
                     <ThumbsUp className="w-5 h-5"/>
-                    Key Strengths
+                    Fortalezas Clave
                 </CardTitle>
             </CardHeader>
             <CardContent>
@@ -103,7 +103,7 @@ export function PerformanceAnalysis() {
             <CardHeader>
                 <CardTitle className="text-base font-medium flex items-center gap-2 text-orange-600">
                     <ThumbsDown className="w-5 h-5"/>
-                    Areas for Improvement
+                    Áreas de Mejora
                 </CardTitle>
             </CardHeader>
             <CardContent>
@@ -120,7 +120,7 @@ export function PerformanceAnalysis() {
                 <CardHeader>
                     <CardTitle className="text-base font-medium flex items-center gap-2 text-accent-foreground">
                         <Lightbulb className="w-5 h-5"/>
-                        Recommendations
+                        Recomendaciones
                     </CardTitle>
                 </CardHeader>
                 <CardContent>

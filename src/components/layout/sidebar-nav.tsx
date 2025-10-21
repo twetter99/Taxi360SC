@@ -19,17 +19,17 @@ import { UserNav } from './user-nav';
 const passengerNav = [
   {
     href: '/book',
-    label: 'Book a Ride',
+    label: 'Pedir un Viaje',
     icon: Car,
   },
   {
     href: '/history',
-    label: 'Ride History',
+    label: 'Historial de Viajes',
     icon: History,
   },
   {
     href: '/profile',
-    label: 'Profile',
+    label: 'Perfil',
     icon: CircleUserRound,
   },
 ];
@@ -37,12 +37,12 @@ const passengerNav = [
 const driverNav = [
   {
     href: '/driver/dashboard',
-    label: 'Dashboard',
+    label: 'Panel',
     icon: Shield,
   },
   {
     href: '/driver/performance',
-    label: 'Performance',
+    label: 'Desempeño',
     icon: Star,
   },
 ];
@@ -57,7 +57,7 @@ export function AppSidebarNav() {
       </SidebarHeader>
       <SidebarContent className="p-4">
         <SidebarGroup>
-          <SidebarGroupLabel>Passenger</SidebarGroupLabel>
+          <SidebarGroupLabel>Pasajero</SidebarGroupLabel>
           <SidebarMenu>
             {passengerNav.map((item) => (
               <SidebarMenuItem key={item.href}>
@@ -76,7 +76,7 @@ export function AppSidebarNav() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Driver Tools</SidebarGroupLabel>
+          <SidebarGroupLabel>Herramientas de Conductor</SidebarGroupLabel>
           <SidebarMenu>
             {driverNav.map((item) => (
               <SidebarMenuItem key={item.href}>

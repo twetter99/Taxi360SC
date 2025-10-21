@@ -15,6 +15,7 @@ import { Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Textarea } from './ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { Label } from './ui/label';
 
 interface RatingModalProps {
   ride: Ride | null;
@@ -36,8 +37,8 @@ export function RatingModal({ ride, onClose }: RatingModalProps) {
 
   const handleSubmit = () => {
     toast({
-        title: "Feedback Submitted!",
-        description: "Thank you for helping us improve our service.",
+        title: "¡Comentario Enviado!",
+        description: "Gracias por ayudarnos a mejorar nuestro servicio.",
     });
     handleClose();
   }
@@ -46,9 +47,9 @@ export function RatingModal({ ride, onClose }: RatingModalProps) {
     <Dialog open={!!ride} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle className="font-headline">Rate your ride</DialogTitle>
+          <DialogTitle className="font-headline">Califica tu viaje</DialogTitle>
           <DialogDescription>
-            Your feedback helps us improve the service for everyone.
+            Tus comentarios nos ayudan a mejorar el servicio para todos.
           </DialogDescription>
         </DialogHeader>
         <div className="py-4 space-y-6">
@@ -69,7 +70,7 @@ export function RatingModal({ ride, onClose }: RatingModalProps) {
             ))}
           </div>
           <div className='space-y-2'>
-            <p className='text-sm font-medium'>What went well?</p>
+            <p className='text-sm font-medium'>¿Qué salió bien?</p>
             <div className='flex flex-wrap gap-2'>
                 {feedbackTags.map(tag => (
                     <Button key={tag} variant="outline" size="sm" className='rounded-full'>
@@ -79,13 +80,13 @@ export function RatingModal({ ride, onClose }: RatingModalProps) {
             </div>
           </div>
           <div className='space-y-2'>
-            <Label htmlFor="comment">Additional comments</Label>
-            <Textarea id="comment" placeholder="Tell us more about your experience..." />
+            <Label htmlFor="comment">Comentarios adicionales</Label>
+            <Textarea id="comment" placeholder="Cuéntanos más sobre tu experiencia..." />
           </div>
         </div>
         <DialogFooter>
-          <Button variant="ghost" onClick={handleClose}>Cancel</Button>
-          <Button onClick={handleSubmit}>Submit Rating</Button>
+          <Button variant="ghost" onClick={handleClose}>Cancelar</Button>
+          <Button onClick={handleSubmit}>Enviar Calificación</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

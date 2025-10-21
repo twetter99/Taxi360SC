@@ -29,12 +29,12 @@ export function RideHistoryTable({ rides }: RideHistoryTableProps) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Date</TableHead>
-              <TableHead>Route</TableHead>
-              <TableHead>Driver</TableHead>
-              <TableHead className="text-right">Fare</TableHead>
-              <TableHead className="text-center">Status</TableHead>
-              <TableHead className="text-center">Action</TableHead>
+              <TableHead>Fecha</TableHead>
+              <TableHead>Ruta</TableHead>
+              <TableHead>Conductor</TableHead>
+              <TableHead className="text-right">Tarifa</TableHead>
+              <TableHead className="text-center">Estado</TableHead>
+              <TableHead className="text-center">Acción</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -46,7 +46,7 @@ export function RideHistoryTable({ rides }: RideHistoryTableProps) {
                 <TableCell>
                   <div className="flex flex-col">
                     <span>{ride.origin}</span>
-                    <span className="text-muted-foreground">to {ride.destination}</span>
+                    <span className="text-muted-foreground">a {ride.destination}</span>
                   </div>
                 </TableCell>
                 <TableCell>{ride.driver.name}</TableCell>
@@ -55,7 +55,7 @@ export function RideHistoryTable({ rides }: RideHistoryTableProps) {
                 </TableCell>
                 <TableCell className="text-center">
                   <Badge variant={ride.status === 'Completed' ? 'default' : 'secondary'} className={ride.status === 'Completed' ? 'bg-green-100 text-green-800' : ''}>
-                    {ride.status}
+                    {ride.status === 'Completed' ? 'Completado' : ride.status}
                   </Badge>
                 </TableCell>
                 <TableCell className="text-center">
@@ -70,7 +70,7 @@ export function RideHistoryTable({ rides }: RideHistoryTableProps) {
                       size="sm"
                       onClick={() => setSelectedRide(ride)}
                     >
-                      Rate Ride
+                      Calificar Viaje
                     </Button>
                   )}
                 </TableCell>

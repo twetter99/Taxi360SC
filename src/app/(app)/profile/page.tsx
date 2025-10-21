@@ -15,8 +15,8 @@ export default function ProfilePage() {
         <div className="space-y-6">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">Personal Information</CardTitle>
-                    <CardDescription>Update your photo and personal details here.</CardDescription>
+                    <CardTitle className="font-headline">Información Personal</CardTitle>
+                    <CardDescription>Actualiza tu foto y detalles personales aquí.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                     <div className="flex items-center gap-6">
@@ -27,7 +27,7 @@ export default function ProfilePage() {
                             </Avatar>
                             <Button size="icon" variant="outline" className="absolute bottom-0 right-0 rounded-full h-8 w-8">
                                 <Camera className="h-4 w-4"/>
-                                <span className="sr-only">Change photo</span>
+                                <span className="sr-only">Cambiar foto</span>
                             </Button>
                         </div>
                         <div className="flex-1">
@@ -37,11 +37,11 @@ export default function ProfilePage() {
                     </div>
                     <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <Label htmlFor="name">Full Name</Label>
+                            <Label htmlFor="name">Nombre Completo</Label>
                             <Input id="name" defaultValue={mockUser.name} />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="email">Email</Label>
+                            <Label htmlFor="email">Correo Electrónico</Label>
                             <Input id="email" type="email" defaultValue={mockUser.email} />
                         </div>
                         <div className="space-y-2">
@@ -49,11 +49,11 @@ export default function ProfilePage() {
                             <Input id="dni" defaultValue={mockUser.dni} />
                         </div>
                          <div className="space-y-2">
-                            <Label htmlFor="phone">Phone Number</Label>
+                            <Label htmlFor="phone">Número de Teléfono</Label>
                             <Input id="phone" defaultValue="+34 600 123 456" />
                         </div>
                         <div className="md:col-span-2 flex justify-end">
-                            <Button>Save Changes</Button>
+                            <Button>Guardar Cambios</Button>
                         </div>
                     </form>
                 </CardContent>

@@ -32,19 +32,19 @@ export default function LoginPage() {
         <Card className="shadow-lg">
           <Tabs defaultValue="signin">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="signin">Sign In</TabsTrigger>
-              <TabsTrigger value="signup">Sign Up</TabsTrigger>
+              <TabsTrigger value="signin">Iniciar Sesión</TabsTrigger>
+              <TabsTrigger value="signup">Registrarse</TabsTrigger>
             </TabsList>
             <TabsContent value="signin">
               <CardHeader>
-                <CardTitle className="font-headline">Welcome Back</CardTitle>
+                <CardTitle className="font-headline">Bienvenido de Nuevo</CardTitle>
                 <CardDescription>
-                  Enter your credentials to access your account.
+                  Ingresa tus credenciales para acceder a tu cuenta.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="email-signin">Email or Mobile</Label>
+                  <Label htmlFor="email-signin">Email o Móvil</Label>
                   <Input
                     id="email-signin"
                     type="email"
@@ -53,34 +53,34 @@ export default function LoginPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="password-signin">Password</Label>
+                  <Label htmlFor="password-signin">Contraseña</Label>
                   <Input id="password-signin" type="password" required />
                 </div>
               </CardContent>
               <CardFooter className="flex-col gap-4">
                 <Button className="w-full" onClick={handleAuth}>
-                  Sign In
+                  Iniciar Sesión
                 </Button>
                 <Button variant="outline" className="w-full">
                   <Fingerprint className="mr-2 h-4 w-4" />
-                  Use Biometrics
+                  Usar Biometría
                 </Button>
               </CardFooter>
             </TabsContent>
             <TabsContent value="signup">
               <CardHeader>
-                <CardTitle className="font-headline">Create an Account</CardTitle>
+                <CardTitle className="font-headline">Crear una Cuenta</CardTitle>
                 <CardDescription>
-                  Join us and experience smart mobility.
+                  Únete y experimenta la movilidad inteligente.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name-signup">Full Name</Label>
+                  <Label htmlFor="name-signup">Nombre Completo</Label>
                   <Input id="name-signup" placeholder="Elena Cruz" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email-signup">Email or Mobile</Label>
+                  <Label htmlFor="email-signup">Email o Móvil</Label>
                   <Input
                     id="email-signup"
                     type="email"
@@ -93,13 +93,13 @@ export default function LoginPage() {
                   <Input id="dni-signup" placeholder="12345678A" required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="password-signup">Password</Label>
+                  <Label htmlFor="password-signup">Contraseña</Label>
                   <Input id="password-signup" type="password" required />
                 </div>
               </CardContent>
               <CardFooter>
                 <Button className="w-full" onClick={handleAuth}>
-                  Sign Up
+                  Registrarse
                 </Button>
               </CardFooter>
             </TabsContent>

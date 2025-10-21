@@ -42,48 +42,48 @@ export function BookingPanel() {
   return (
     <Card className="flex h-full flex-col">
       <CardHeader>
-        <CardTitle className="font-headline">Request a Ride</CardTitle>
+        <CardTitle className="font-headline">Solicitar un Viaje</CardTitle>
         <CardDescription>
-          Find your perfect taxi in Santa Cruz.
+          Encuentra tu taxi perfecto en Santa Cruz.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-1 space-y-6">
         <div className="space-y-2">
-          <Label htmlFor="pickup">Pickup Location</Label>
+          <Label htmlFor="pickup">Lugar de Recogida</Label>
           <div className="relative">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input id="pickup" placeholder="Enter pickup location" className="pl-9" />
+            <Input id="pickup" placeholder="Introduce el lugar de recogida" className="pl-9" />
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="destination">Destination</Label>
+          <Label htmlFor="destination">Destino</Label>
           <div className="relative">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input id="destination" placeholder="Enter destination" className="pl-9" />
+            <Input id="destination" placeholder="Introduce el destino" className="pl-9" />
           </div>
         </div>
 
         <Separator />
 
         <div className="space-y-4">
-          <h3 className="text-sm font-medium">Smart Filters</h3>
+          <h3 className="text-sm font-medium">Filtros Inteligentes</h3>
           <div className="grid grid-cols-2 gap-4">
             <div className="flex items-center space-x-2">
               <Checkbox id="electric" />
               <Label htmlFor="electric" className="flex items-center gap-2 text-sm font-normal">
-                <Leaf className="h-4 w-4 text-green-500" /> Electric
+                <Leaf className="h-4 w-4 text-green-500" /> Eléctrico
               </Label>
             </div>
             <div className="flex items-center space-x-2">
               <Checkbox id="accessible" />
               <Label htmlFor="accessible" className="flex items-center gap-2 text-sm font-normal">
-                <Accessibility className="h-4 w-4 text-blue-500" /> Accessible
+                <Accessibility className="h-4 w-4 text-blue-500" /> Accesible
               </Label>
             </div>
             <div className="flex items-center space-x-2">
               <Checkbox id="pets" />
               <Label htmlFor="pets" className="flex items-center gap-2 text-sm font-normal">
-                <Dog className="h-4 w-4 text-orange-500" /> Pets Allowed
+                <Dog className="h-4 w-4 text-orange-500" /> Admite Mascotas
               </Label>
             </div>
             <div className="flex items-center space-x-2">
@@ -105,7 +105,7 @@ export function BookingPanel() {
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
-              {date ? format(date, 'PPP') : <span>Schedule for later</span>}
+              {date ? format(date, 'PPP') : <span>Programar para más tarde</span>}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0">
@@ -123,24 +123,24 @@ export function BookingPanel() {
         <div className="flex justify-between text-sm">
             <div className='flex items-center gap-2 text-muted-foreground'>
                 <Clock className="h-4 w-4" />
-                <span>Est. Arrival</span>
+                <span>Llegada Estimada</span>
             </div>
             <span className="font-semibold">8 min</span>
         </div>
         <div className="flex justify-between text-lg">
             <div className='flex items-center gap-2 font-medium'>
                 <Wallet className="h-5 w-5 text-primary" />
-                <span>Est. Fare</span>
+                <span>Tarifa Estimada</span>
             </div>
             <span className="font-bold">€9.50</span>
         </div>
         <div className="flex justify-between text-xs text-green-600">
-            <span>CO₂ saved vs. regular car</span>
+            <span>CO₂ ahorrado vs. coche normal</span>
             <span>~0.5 kg</span>
         </div>
         <Button size="lg" className="w-full text-base font-bold" onClick={() => setIsBooking(false)}>
           <Car className="mr-2 h-5 w-5" />
-          Request Taxi
+          Solicitar Taxi
         </Button>
       </CardFooter>
     </Card>

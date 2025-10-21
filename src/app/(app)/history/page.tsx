@@ -7,8 +7,8 @@ export default function HistoryPage() {
         <div className="space-y-6">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">Your Ride History</CardTitle>
-                    <CardDescription>Review your past trips and leave feedback.</CardDescription>
+                    <CardTitle className="font-headline">Tu Historial de Viajes</CardTitle>
+                    <CardDescription>Revisa tus viajes pasados y deja comentarios.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <RideHistoryTable rides={mockRides} />

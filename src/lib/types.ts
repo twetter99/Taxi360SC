@@ -27,7 +27,7 @@ export type Ride = {
   destination: string;
   date: string;
   fare: number;
-  status: 'Completed' | 'In Progress' | 'Cancelled';
+  status: 'Completado' | 'En Progreso' | 'Cancelado';
   rating?: number;
   feedback?: string;
 };
@@ -40,5 +40,5 @@ export type Taxi = {
     lat: number;
     lng: number;
   };
-  status: 'free' | 'busy' | 'reserved';
+  status: 'libre' | 'ocupado' | 'reservado';
 };

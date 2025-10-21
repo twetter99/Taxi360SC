@@ -6,9 +6,9 @@ export default function PerformancePage() {
         <div className="space-y-6">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">Performance Review</CardTitle>
+                    <CardTitle className="font-headline">Revisión de Desempeño</CardTitle>
                     <CardDescription>
-                        Analyze driver performance based on feedback and ratings.
+                        Analiza el desempeño del conductor basado en comentarios y calificaciones.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>

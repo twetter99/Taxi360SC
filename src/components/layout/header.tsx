@@ -5,11 +5,11 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserNav } from './user-nav';
 
 const getTitleFromPathname = (pathname: string): string => {
-    if (pathname.startsWith('/driver/dashboard')) return 'Driver Dashboard';
-    if (pathname.startsWith('/driver/performance')) return 'Performance Review';
-    if (pathname.startsWith('/history')) return 'Ride History';
-    if (pathname.startsWith('/profile')) return 'My Profile';
-    if (pathname.startsWith('/book')) return 'Book a Ride';
+    if (pathname.startsWith('/driver/dashboard')) return 'Panel del Conductor';
+    if (pathname.startsWith('/driver/performance')) return 'Revisión de Desempeño';
+    if (pathname.startsWith('/history')) return 'Historial de Viajes';
+    if (pathname.startsWith('/profile')) return 'Mi Perfil';
+    if (pathname.startsWith('/book')) return 'Pedir un Viaje';
     return 'Taxi360SC';
 };
 

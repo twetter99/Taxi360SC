@@ -40,12 +40,12 @@ export function RideStatus({ onCancel }: RideStatusProps) {
     <Card className="flex h-full flex-col">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="font-headline">Driver on the way!</CardTitle>
+          <CardTitle className="font-headline">¡Conductor en camino!</CardTitle>
           <Button variant="ghost" size="icon" onClick={onCancel}>
             <X className="h-4 w-4" />
           </Button>
         </div>
-        <CardDescription>Your taxi will arrive in ~5 minutes.</CardDescription>
+        <CardDescription>Tu taxi llegará en ~5 minutos.</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 space-y-4">
         <div className="flex items-center gap-4 rounded-lg border p-4">
@@ -91,14 +91,14 @@ export function RideStatus({ onCancel }: RideStatusProps) {
         <Separator />
 
         <div className="space-y-2">
-            <h4 className="text-sm font-medium">Chat with driver</h4>
+            <h4 className="text-sm font-medium">Chatear con el conductor</h4>
             <div className="space-y-3 rounded-lg border p-3 h-48 overflow-y-auto flex flex-col">
-                <div className="text-xs text-muted-foreground text-center">Today</div>
+                <div className="text-xs text-muted-foreground text-center">Hoy</div>
                 <div className="bg-secondary p-2 rounded-lg max-w-[80%] self-start">Estoy llegando.</div>
                 <div className="bg-primary/80 text-primary-foreground p-2 rounded-lg max-w-[80%] self-end">¡Perfecto, gracias!</div>
             </div>
             <div className="relative">
-                <Input placeholder="Type your message..." className="pr-10"/>
+                <Input placeholder="Escribe tu mensaje..." className="pr-10"/>
                 <Button size="icon" variant="ghost" className="absolute top-1/2 right-1 -translate-y-1/2 h-8 w-8">
                     <Send className="h-4 w-4"/>
                 </Button>
