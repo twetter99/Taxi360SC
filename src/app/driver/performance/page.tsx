@@ -1,3 +1,4 @@
+'use client';
 
 import { PerformanceAnalysis } from "@/components/performance-analysis";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";

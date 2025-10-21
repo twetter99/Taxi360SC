@@ -1,3 +1,5 @@
+'use client';
+
 import { RideHistoryTable } from "@/components/ride-history-table";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { mockRides } from "@/lib/data";

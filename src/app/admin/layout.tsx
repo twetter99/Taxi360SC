@@ -3,7 +3,11 @@
 import { RouteGuard } from '@/components/route-guard';
 import { AppHeader } from '@/components/layout/header';
 import { AdminSidebarNav } from '@/components/admin/admin-sidebar-nav';
-import { Sidebar, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import {
+  Sidebar,
+  SidebarInset,
+  SidebarProvider,
+} from '@/components/ui/sidebar';
 
 export default function AdminLayout({
   children,

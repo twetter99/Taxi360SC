@@ -3,7 +3,11 @@
 import { RouteGuard } from '@/components/route-guard';
 import { AppHeader } from '@/components/layout/header';
 import { AppSidebarNav } from '@/components/layout/sidebar-nav';
-import { Sidebar, SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import {
+  Sidebar,
+  SidebarInset,
+  SidebarProvider,
+} from '@/components/ui/sidebar';
 
 export default function DriverLayout({
   children,
@@ -12,7 +16,7 @@ export default function DriverLayout({
 }) {
   return (
     <RouteGuard allowedRoles={['driver']}>
-       <SidebarProvider>
+      <SidebarProvider>
         <Sidebar>
           <AppSidebarNav />
         </Sidebar>

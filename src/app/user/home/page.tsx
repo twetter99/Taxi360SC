@@ -1,3 +1,5 @@
+'use client';
+
 import { BookingPanel } from '@/components/booking-panel';
 import { MapPlaceholder } from '@/components/map-placeholder';
 
