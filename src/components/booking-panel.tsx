@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import {
+  Accessibility,
   Calendar as CalendarIcon,
   Car,
   Clock,
@@ -22,7 +23,6 @@ import {
   MapPin,
   Users,
   Wallet,
-  Wheelchair,
 } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
@@ -77,7 +77,7 @@ export function BookingPanel() {
             <div className="flex items-center space-x-2">
               <Checkbox id="accessible" />
               <Label htmlFor="accessible" className="flex items-center gap-2 text-sm font-normal">
-                <Wheelchair className="h-4 w-4 text-blue-500" /> Accessible
+                <Accessibility className="h-4 w-4 text-blue-500" /> Accessible
               </Label>
             </div>
             <div className="flex items-center space-x-2">
