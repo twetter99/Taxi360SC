@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserNav } from './user-nav';
 import { RoleSelector } from '../role-selector';
+import { cn } from '@/lib/utils';
 
 const getTitleFromPathname = (pathname: string): string => {
     if (pathname.startsWith('/driver/safety')) return 'Centro de Seguridad';
