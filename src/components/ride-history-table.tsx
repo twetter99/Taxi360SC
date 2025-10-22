@@ -18,9 +18,10 @@ import { Star } from 'lucide-react';
 
 interface RideHistoryTableProps {
   rides: Ride[];
+  showDriver?: boolean;
 }
 
-export function RideHistoryTable({ rides }: RideHistoryTableProps) {
+export function RideHistoryTable({ rides, showDriver = true }: RideHistoryTableProps) {
   const [selectedRide, setSelectedRide] = useState<Ride | null>(null);
 
   return (
@@ -31,7 +32,7 @@ export function RideHistoryTable({ rides }: RideHistoryTableProps) {
             <TableRow>
               <TableHead>Fecha</TableHead>
               <TableHead>Ruta</TableHead>
-              <TableHead>Conductor</TableHead>
+              {showDriver && <TableHead>Conductor</TableHead>}
               <TableHead className="text-right">Tarifa</TableHead>
               <TableHead className="text-center">Estado</TableHead>
               <TableHead className="text-center">Acción</TableHead>
@@ -49,13 +50,13 @@ export function RideHistoryTable({ rides }: RideHistoryTableProps) {
                     <span className="text-muted-foreground">a {ride.destination}</span>
                   </div>
                 </TableCell>
-                <TableCell>{ride.driver.name}</TableCell>
+                {showDriver && <TableCell>{ride.driver.name}</TableCell>}
                 <TableCell className="text-right">
                   €{ride.fare.toFixed(2)}
                 </TableCell>
                 <TableCell className="text-center">
-                  <Badge variant={ride.status === 'Completed' ? 'default' : 'secondary'} className={ride.status === 'Completed' ? 'bg-green-100 text-green-800' : ''}>
-                    {ride.status === 'Completed' ? 'Completado' : ride.status}
+                  <Badge variant={ride.status === 'Completado' ? 'default' : 'secondary'} className={ride.status === 'Completado' ? 'bg-green-100 text-green-800' : ''}>
+                    {ride.status === 'Completado' ? 'Completado' : ride.status}
                   </Badge>
                 </TableCell>
                 <TableCell className="text-center">

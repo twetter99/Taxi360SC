@@ -2,15 +2,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useRole } from '@/context/role-context';
 
 export default function SettingsPage() {
-    const { setRole } = useRole();
-
-    const handleViewAs = (role: 'user' | 'driver') => {
-        setRole(role);
-    };
 
     return (
         <div className="grid gap-6 lg:grid-cols-2">
@@ -38,8 +31,8 @@ export default function SettingsPage() {
                     <CardDescription>Navega por la aplicación con un rol diferente para probar la experiencia.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex gap-4">
-                    <Button variant="outline" onClick={() => handleViewAs('user')}>Ver como Usuario</Button>
-                    <Button variant="outline" onClick={() => handleViewAs('driver')}>Ver como Conductor</Button>
+                    <Button variant="outline">Ver como Usuario</Button>
+                    <Button variant="outline">Ver como Conductor</Button>
                 </CardContent>
             </Card>
             

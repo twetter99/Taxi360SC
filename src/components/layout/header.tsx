@@ -4,12 +4,13 @@ import { usePathname } from 'next/navigation';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserNav } from './user-nav';
 import { RoleSelector } from '../role-selector';
-import { useRole } from '@/context/role-context';
 
 const getTitleFromPathname = (pathname: string): string => {
-    if (pathname.startsWith('/driver/services')) return 'Servicios Entrantes';
-    if (pathname.startsWith('/driver/performance')) return 'Mi Desempeño';
-    if (pathname.startsWith('/driver/dashboard')) return 'Panel del Conductor';
+    if (pathname.startsWith('/driver/safety')) return 'Centro de Seguridad';
+    if (pathname.startsWith('/driver/earnings')) return 'Mis Ganancias';
+    if (pathname.startsWith('/driver/offers')) return 'Ofertas de Viaje';
+    if (pathname.startsWith('/driver/explore')) return 'Explorar';
+    if (pathname.startsWith('/driver/home')) return 'Panel del Conductor';
     if (pathname.startsWith('/user/home')) return 'Pedir un Viaje';
     if (pathname.startsWith('/user/history')) return 'Historial de Viajes';
     if (pathname.startsWith('/user/profile')) return 'Mi Perfil';
@@ -29,18 +30,18 @@ const getTitleFromPathname = (pathname: string): string => {
 
 export function AppHeader() {
   const pathname = usePathname();
-  const { isDriver } = useRole();
+  const isDriverView = pathname.startsWith('/driver');
   const title = getTitleFromPathname(pathname);
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-      {!isDriver && <SidebarTrigger className="md:hidden" />}
+      {!isDriverView && <SidebarTrigger className="md:hidden" />}
       <h1 className="text-xl font-semibold md:text-2xl font-headline text-foreground">
         {title}
       </h1>
       <div className="ml-auto flex items-center gap-4">
-        {!isDriver && <RoleSelector />}
-        <div className="hidden md:block">
+        {!isDriverView && <RoleSelector />}
+        <div className={cn('hidden md:block', isDriverView && 'block')}>
             <UserNav />
         </div>
       </div>

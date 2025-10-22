@@ -8,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { useRole } from '@/context/role-context';
 import { Shield, Car, User } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
@@ -24,7 +23,7 @@ const roles = [
     name: 'Conductor',
     icon: Car,
     role: 'driver',
-    path: '/driver/dashboard',
+    path: '/driver/home',
     description: 'Accede a tu panel, revisa tu rendimiento y gestiona tu estado.',
   },
   {
@@ -37,11 +36,12 @@ const roles = [
 ];
 
 export default function RoleSelectionPage() {
-  const { setRole } = useRole();
   const router = useRouter();
 
   const handleRoleSelection = (role: 'user' | 'driver' | 'admin', path: string) => {
-    setRole(role);
+    // In a real app, you'd set the role in a context or state management
+    // and persist it (e.g., localStorage)
+    console.log(`Selected role: ${role}`);
     router.push(path);
   };
 
