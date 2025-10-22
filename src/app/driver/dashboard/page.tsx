@@ -3,52 +3,46 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, X, Coffee } from "lucide-react";
-import { mockRides } from "@/lib/data";
-import { PanicButtonCard } from "@/components/panic-button-card";
-
-const incomingRequests = mockRides.slice(0, 2).map(r => ({...r, status: 'En Progreso'}));
 
 export default function DriverDashboardPage() {
     return (
-        <div className="grid gap-6 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-6">
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline">Tu Estado Actual</CardTitle>
-                        <CardDescription>Cambia tu estado para empezar o dejar de recibir viajes.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex gap-4">
-                        <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white" size="lg"><Check className="mr-2"/>Disponible</Button>
-                        <Button className="flex-1" variant="destructive" size="lg"><X className="mr-2"/>Ocupado</Button>
-                        <Button className="flex-1" variant="outline" size="lg"><Coffee className="mr-2"/>Descanso</Button>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline">Servicios Entrantes</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        {incomingRequests.length > 0 ? (
-                            <div className="space-y-4">
-                            {incomingRequests.map(ride => (
-                                <div key={ride.id} className="flex items-center justify-between p-4 rounded-lg border">
-                                    <div>
-                                        <p className="font-semibold">{ride.origin} &rarr; {ride.destination}</p>
-                                        <p className="text-sm text-muted-foreground">Tarifa estimada: €{ride.fare.toFixed(2)}</p>
-                                    </div>
-                                    <Button>Aceptar Servicio</Button>
-                                </div>
-                            ))}
-                            </div>
-                        ) : (
-                            <p className="text-muted-foreground">No hay solicitudes de viaje en este momento.</p>
-                        )}
-                    </CardContent>
-                </Card>
-            </div>
-            <div className="lg:col-span-1 space-y-6">
-                <PanicButtonCard />
-            </div>
+        <div className="space-y-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline">Tu Estado Actual</CardTitle>
+                    <CardDescription>Cambia tu estado para empezar o dejar de recibir viajes.</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                    <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white h-16 text-lg" size="lg"><Check className="mr-2 h-6 w-6"/>Disponible</Button>
+                    <Button className="flex-1 h-16 text-lg" variant="destructive" size="lg"><X className="mr-2 h-6 w-6"/>Ocupado</Button>
+                    <Button className="flex-1 h-16 text-lg" variant="outline" size="lg"><Coffee className="mr-2 h-6 w-6"/>Descanso</Button>
+                </CardContent>
+            </Card>
+
+            <Card>
+                 <CardHeader>
+                    <CardTitle className="font-headline">Resumen del Día</CardTitle>
+                    <CardDescription>Tu actividad de hoy de un vistazo.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-2 gap-4 text-center">
+                    <div className="rounded-lg bg-muted p-4">
+                        <p className="text-sm text-muted-foreground">Ingresos</p>
+                        <p className="text-2xl font-bold">€120.50</p>
+                    </div>
+                     <div className="rounded-lg bg-muted p-4">
+                        <p className="text-sm text-muted-foreground">Viajes</p>
+                        <p className="text-2xl font-bold">15</p>
+                    </div>
+                     <div className="rounded-lg bg-muted p-4">
+                        <p className="text-sm text-muted-foreground">Horas</p>
+                        <p className="text-2xl font-bold">6.2</p>
+                    </div>
+                     <div className="rounded-lg bg-muted p-4">
+                        <p className="text-sm text-muted-foreground">Valoración</p>
+                        <p className="text-2xl font-bold">4.9 ★</p>
+                    </div>
+                </CardContent>
+            </Card>
         </div>
     );
 }

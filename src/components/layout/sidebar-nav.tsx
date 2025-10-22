@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -7,14 +6,12 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarGroup,
-  SidebarGroupLabel,
   SidebarFooter,
 } from '@/components/ui/sidebar';
 import { Logo } from '../logo';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Car, CircleUserRound, History, Shield, Star, LogOut } from 'lucide-react';
+import { Car, CircleUserRound, History } from 'lucide-react';
 import { UserNav } from './user-nav';
 
 const passengerNav = [
@@ -35,18 +32,6 @@ const passengerNav = [
   },
 ];
 
-const driverNav = [
-  {
-    href: '/driver/dashboard',
-    label: 'Panel',
-    icon: Shield,
-  },
-  {
-    href: '/driver/performance',
-    label: 'Desempeño',
-    icon: Star,
-  },
-];
 
 export function AppSidebarNav() {
   const pathname = usePathname();
@@ -57,41 +42,23 @@ export function AppSidebarNav() {
         <Logo />
       </SidebarHeader>
       <SidebarContent className="p-4">
-        <SidebarGroup>
-          <SidebarGroupLabel>Pasajero</SidebarGroupLabel>
           <SidebarMenu>
             {passengerNav.map((item) => (
               <SidebarMenuItem key={item.href}>
-                <Link href={item.href}>
+                <Link href={item.href} passHref legacyBehavior>
                   <SidebarMenuButton
+                    asChild
                     isActive={pathname === item.href}
                   >
-                    <item.icon className="h-4 w-4" />
-                    <span>{item.label}</span>
+                    <a>
+                      <item.icon className="h-4 w-4" />
+                      <span>{item.label}</span>
+                    </a>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Herramientas de Conductor</SidebarGroupLabel>
-          <SidebarMenu>
-            {driverNav.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <Link href={item.href}>
-                  <SidebarMenuButton
-                    isActive={pathname.startsWith(item.href)}
-                  >
-                    <item.icon className="h-4 w-4" />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </Link>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="p-4 md:hidden">
         <UserNav />

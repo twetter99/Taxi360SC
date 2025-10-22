@@ -24,8 +24,13 @@ import { useToast } from '@/hooks/use-toast';
 import { triggerPanicButton } from '@/app/actions';
 import { mockDriver } from '@/lib/data';
 import { useState } from 'react';
+import { cn } from '@/lib/utils';
 
-export function PanicButtonCard() {
+interface PanicButtonCardProps {
+    isFab?: boolean;
+}
+
+export function PanicButtonCard({ isFab = false }: PanicButtonCardProps) {
   const { toast } = useToast();
   const [isSending, setIsSending] = useState(false);
 
@@ -70,6 +75,38 @@ export function PanicButtonCard() {
       });
     }
   };
+
+  if (isFab) {
+    return (
+        <AlertDialog>
+            <AlertDialogTrigger asChild>
+                <Button
+                    variant="destructive"
+                    className="h-20 w-20 rounded-full shadow-2xl transform transition-transform duration-150 ease-in-out active:scale-95"
+                    >
+                    <div className="flex flex-col items-center justify-center">
+                        <Siren className="h-8 w-8" />
+                        <span className="text-xs font-bold tracking-wider">PÁNICO</span>
+                    </div>
+                </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                <AlertDialogTitle className='font-headline'>Confirmar Emergencia</AlertDialogTitle>
+                <AlertDialogDescription>
+                    Esto enviará inmediatamente tu ubicación y detalles al centro de control y a tus contactos de emergencia. ¿Estás seguro de que quieres continuar?
+                </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                <AlertDialogCancel disabled={isSending}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={handlePanic} disabled={isSending}>
+                    {isSending ? 'Enviando...' : 'Confirmar'}
+                </AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    );
+  }
 
   return (
     <Card className="border-destructive bg-destructive/10">
