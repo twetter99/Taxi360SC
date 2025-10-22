@@ -22,7 +22,7 @@ export default function DriverLayout({
     <RouteGuard allowedRoles={['driver']}>
       <div className="relative mx-auto flex h-screen w-full max-w-md flex-col bg-muted/40">
         <AppHeader />
-        <main className="overflow-y-auto p-4 pb-24 md:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-4 pb-40 md:p-6 lg:p-8">
           {children}
         </main>
 
