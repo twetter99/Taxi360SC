@@ -2,7 +2,7 @@
 import { RouteGuard } from '@/components/route-guard';
 import { AppHeader } from '@/components/layout/header';
 import { NavLink } from '@/components/driver/nav-link';
-import { Power, Map, List, Euro, Shield } from 'lucide-react';
+import { Euro, Map, List, Power, Shield } from 'lucide-react';
 import { PanicButtonCard } from '@/components/panic-button-card';
 
 const driverNav = [
@@ -22,17 +22,17 @@ export default function DriverLayout({
     <RouteGuard allowedRoles={['driver']}>
       <div className="relative mx-auto flex h-screen w-full max-w-md flex-col bg-muted/40">
         <AppHeader />
-        <main className="flex-1 overflow-y-auto p-4 pb-80 md:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-4 pb-8 md:p-6 lg:p-8">
           {children}
         </main>
 
         {/* Floating Panic Button */}
-        <div className="absolute bottom-36 right-4 z-50">
+        <div className="absolute bottom-24 right-4 z-50">
           <PanicButtonCard isFab={true} />
         </div>
 
         {/* Bottom Tab Bar */}
-        <nav className="absolute bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur-md shadow-lg">
+        <nav className="sticky bottom-0 z-40 mt-auto border-t bg-background/95 shadow-lg backdrop-blur-md">
           <div className="grid h-16 grid-cols-5 items-center justify-items-center">
             {driverNav.map((item) => (
               <NavLink
