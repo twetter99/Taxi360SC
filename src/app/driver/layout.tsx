@@ -2,14 +2,14 @@
 import { RouteGuard } from '@/components/route-guard';
 import { AppHeader } from '@/components/layout/header';
 import { NavLink } from '@/components/driver/nav-link';
-import { Power, Map, List, DollarSign, Shield } from 'lucide-react';
+import { Power, Map, List, Euro, Shield } from 'lucide-react';
 import { PanicButtonCard } from '@/components/panic-button-card';
 
 const driverNav = [
   { href: '/driver/home', label: 'Estado', icon: Power },
   { href: '/driver/explore', label: 'Explorar', icon: Map },
   { href: '/driver/offers', label: 'Ofertas', icon: List },
-  { href: '/driver/earnings', label: 'Ganancias', icon: DollarSign },
+  { href: '/driver/earnings', label: 'Ganancias', icon: Euro },
   { href: '/driver/safety', label: 'Seguridad', icon: Shield },
 ];
 

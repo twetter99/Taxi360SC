@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { DollarSign, ArrowDownToLine } from "lucide-react";
+import { Euro, ArrowDownToLine } from "lucide-react";
 import { RideHistoryTable } from "@/components/ride-history-table";
 import { mockRides } from "@/lib/data";
 
@@ -53,7 +53,7 @@ export default function DriverEarningsPage() {
                 </CardHeader>
                 <CardContent className="flex flex-col items-center gap-4">
                     <p className="text-lg">Balance actual: <span className="font-bold">€157.90</span></p>
-                    <Button size="lg" className="w-full"><DollarSign className="mr-2"/> Retiro Inmediato</Button>
+                    <Button size="lg" className="w-full"><Euro className="mr-2"/> Retiro Inmediato</Button>
                 </CardContent>
             </Card>
         </div>
