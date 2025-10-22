@@ -1,5 +1,4 @@
 'use client';
-
 import { RouteGuard } from '@/components/route-guard';
 import { AppHeader } from '@/components/layout/header';
 import { NavLink } from '@/components/driver/nav-link';
@@ -21,20 +20,15 @@ export default function DriverLayout({
 }) {
   return (
     <RouteGuard allowedRoles={['driver']}>
-      <div className="flex h-screen flex-col bg-muted/40">
+      <div className="relative mx-auto flex h-screen w-full max-w-md flex-col bg-muted/40">
         <AppHeader />
-        <main className="flex-1 overflow-y-auto p-4 pb-44 md:p-6 lg:p-8 mx-auto w-full max-w-md">
+        <main className="flex-1 overflow-y-auto p-4 pb-24 md:p-6 lg:p-8">
           {children}
         </main>
-        
-        {/* Floating Panic Button */}
-        <div className="fixed bottom-36 right-4 z-50">
-            <PanicButtonCard isFab={true} />
-        </div>
 
         {/* Bottom Tab Bar */}
-        <nav className="fixed bottom-0 left-0 right-0 z-40 border-t bg-background shadow-t">
-          <div className="mx-auto grid h-16 max-w-md grid-cols-5 items-center justify-items-center">
+        <nav className="fixed bottom-0 left-0 right-0 z-40 mx-auto max-w-md border-t bg-background shadow-lg">
+          <div className="grid h-16 grid-cols-5 items-center justify-items-center">
             {driverNav.map((item) => (
               <NavLink
                 key={item.href}
@@ -45,6 +39,11 @@ export default function DriverLayout({
             ))}
           </div>
         </nav>
+
+        {/* Floating Panic Button */}
+        <div className="absolute bottom-24 right-4 z-50">
+          <PanicButtonCard isFab={true} />
+        </div>
       </div>
     </RouteGuard>
   );
