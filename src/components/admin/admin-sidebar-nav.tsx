@@ -9,6 +9,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarMenuSub,
+  SidebarMenuSubItem,
   SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import { Logo } from '../logo';
@@ -52,15 +53,14 @@ export function AdminSidebarNav() {
           {adminNav.map((item) => (
             <SidebarMenuItem key={item.href || item.label}>
                 {!item.subItems ? (
-                    <SidebarMenuButton
-                        asChild
-                        isActive={pathname === item.href}
-                    >
-                        <Link href={item.href!}>
-                        <item.icon className="h-4 w-4" />
-                        <span>{item.label}</span>
-                        </Link>
-                    </SidebarMenuButton>
+                    <Link href={item.href!}>
+                        <SidebarMenuButton
+                            isActive={pathname === item.href}
+                        >
+                            <item.icon className="h-4 w-4" />
+                            <span>{item.label}</span>
+                        </SidebarMenuButton>
+                    </Link>
                 ) : (
                     <>
                      <SidebarMenuButton
@@ -76,12 +76,12 @@ export function AdminSidebarNav() {
                       <SidebarMenuSub>
                         {item.subItems.map(subItem => (
                             <SidebarMenuSubItem key={subItem.href}>
-                                <SidebarMenuSubButton asChild isActive={pathname === subItem.href}>
-                                    <Link href={subItem.href}>
+                                <Link href={subItem.href}>
+                                    <SidebarMenuSubButton isActive={pathname === subItem.href}>
                                         <subItem.icon className="h-4 w-4" />
                                         <span>{subItem.label}</span>
-                                    </Link>
-                                </SidebarMenuSubButton>
+                                    </SidebarMenuSubButton>
+                                </Link>
                             </SidebarMenuSubItem>
                         ))}
                       </SidebarMenuSub>

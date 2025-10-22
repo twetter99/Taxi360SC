@@ -765,7 +765,7 @@ SidebarMenuSubItem.displayName = "SidebarMenuSubItem"
 
 const SidebarMenuSubButton = React.forwardRef<
   HTMLAnchorElement,
-  React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  React.HTMLAttributes<HTMLAnchorElement> & {
     size?: "sm" | "md"
     isActive?: boolean
   }
@@ -816,5 +816,3 @@ export {
   SidebarTrigger,
   useSidebar,
 }
-
-
