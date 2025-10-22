@@ -23,12 +23,12 @@ export default function DriverLayout({
     <RouteGuard allowedRoles={['driver']}>
       <div className="flex h-screen flex-col bg-muted/40">
         <AppHeader />
-        <main className="flex-1 overflow-y-auto p-4 pb-32 md:p-6 lg:p-8 mx-auto w-full max-w-md">
+        <main className="flex-1 overflow-y-auto p-4 pb-44 md:p-6 lg:p-8 mx-auto w-full max-w-md">
           {children}
         </main>
         
         {/* Floating Panic Button */}
-        <div className="fixed bottom-24 right-4 z-50">
+        <div className="fixed bottom-36 right-4 z-50">
             <PanicButtonCard isFab={true} />
         </div>
 
