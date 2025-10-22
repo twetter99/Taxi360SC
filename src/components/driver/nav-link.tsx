@@ -19,11 +19,11 @@ export function NavLink({ href, label, icon: Icon }: NavLinkProps) {
     <Link
       href={href}
       className={cn(
-        'flex flex-col items-center justify-center gap-1 w-full h-full text-sm font-medium transition-colors',
+        'flex flex-col items-center justify-center gap-1 w-full h-full text-xs font-medium transition-colors',
         isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
       )}
     >
-      <Icon className="h-6 w-6" />
+      <Icon className="h-5 w-5" />
       <span>{label}</span>
     </Link>
   );
