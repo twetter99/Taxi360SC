@@ -13,9 +13,9 @@ export default function DriverDashboardPage() {
                     <CardDescription>Cambia tu estado para empezar o dejar de recibir viajes.</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
-                    <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white h-16 text-lg" size="lg"><Check className="mr-2 h-6 w-6"/>Disponible</Button>
-                    <Button className="flex-1 h-16 text-lg" variant="destructive" size="lg"><X className="mr-2 h-6 w-6"/>Ocupado</Button>
-                    <Button className="flex-1 h-16 text-lg" variant="outline" size="lg"><Coffee className="mr-2 h-6 w-6"/>Descanso</Button>
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white h-16 text-lg" size="lg"><Check className="mr-2 h-6 w-6"/>Disponible</Button>
+                    <Button className="w-full h-16 text-lg" variant="destructive" size="lg"><X className="mr-2 h-6 w-6"/>Ocupado</Button>
+                    <Button className="w-full h-16 text-lg" variant="outline" size="lg"><Coffee className="mr-2 h-6 w-6"/>Descanso</Button>
                 </CardContent>
             </Card>
 
