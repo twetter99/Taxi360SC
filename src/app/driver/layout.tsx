@@ -32,7 +32,7 @@ export default function DriverLayout({
         </div>
 
         {/* Bottom Tab Bar */}
-        <nav className="fixed bottom-0 left-0 right-0 z-40 mx-auto max-w-md border-t bg-background/95 backdrop-blur-md shadow-lg">
+        <nav className="absolute bottom-0 left-0 right-0 z-40 border-t bg-background/95 backdrop-blur-md shadow-lg">
           <div className="grid h-16 grid-cols-5 items-center justify-items-center">
             {driverNav.map((item) => (
               <NavLink
