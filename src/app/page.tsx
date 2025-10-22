@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { useRole, Role } from '@/context/role-context';
 import { Shield, Car, User } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
@@ -24,7 +25,8 @@ const roles = [
     icon: Car,
     role: 'driver',
     path: '/driver/home',
-    description: 'Accede a tu panel, revisa tu rendimiento y gestiona tu estado.',
+    description:
+      'Accede a tu panel, revisa tu rendimiento y gestiona tu estado.',
   },
   {
     name: 'Administrador',
@@ -36,13 +38,10 @@ const roles = [
 ];
 
 export default function RoleSelectionPage() {
-  const router = useRouter();
+  const { setRole } = useRole();
 
-  const handleRoleSelection = (role: 'user' | 'driver' | 'admin', path: string) => {
-    // In a real app, you'd set the role in a context or state management
-    // and persist it (e.g., localStorage)
-    console.log(`Selected role: ${role}`);
-    router.push(path);
+  const handleRoleSelection = (role: Role) => {
+    setRole(role);
   };
 
   return (
@@ -51,11 +50,13 @@ export default function RoleSelectionPage() {
         <Logo />
       </div>
       <div className="grid w-full max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
-        {roles.map((roleInfo) => (
+        {roles.map(roleInfo => (
           <Card
             key={roleInfo.role}
             className="group cursor-pointer text-center transition-all hover:border-primary hover:shadow-xl"
-            onClick={() => handleRoleSelection(roleInfo.role as 'user' | 'driver' | 'admin', roleInfo.path)}
+            onClick={() =>
+              handleRoleSelection(roleInfo.role as 'user' | 'driver' | 'admin')
+            }
           >
             <CardHeader className="items-center">
               <div className="mb-4 rounded-full border-8 border-background bg-primary/20 p-4 transition-colors group-hover:bg-primary">
