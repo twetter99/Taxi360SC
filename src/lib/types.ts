@@ -19,6 +19,8 @@ export type Driver = {
   yearsOfService: number;
 };
 
+export type RideStatus = 'Buscando' | 'Aceptado' | 'En Origen' | 'En Progreso' | 'Completado' | 'Cancelado';
+
 export type Ride = {
   id: string;
   passenger: User;
@@ -27,7 +29,7 @@ export type Ride = {
   destination: string;
   date: string;
   fare: number;
-  status: 'Completado' | 'En Progreso' | 'Cancelado';
+  status: RideStatus;
   rating?: number;
   feedback?: string;
 };

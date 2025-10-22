@@ -7,8 +7,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { MapPin, Search } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 export default function DriverExplorePage() {
+
+    const handleNavigate = () => {
+        toast({
+            title: "Navegación no disponible",
+            description: "Esta función abriría Google Maps o Waze.",
+        })
+    }
+
     return (
         <div className="space-y-6">
             <Card>
@@ -17,10 +26,12 @@ export default function DriverExplorePage() {
                     <CardDescription>Encuentra las mejores zonas para recibir viajes.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="h-64 mb-4">
+                    <div className="h-64 mb-4 rounded-lg overflow-hidden">
                         <MapPlaceholder />
                     </div>
-                    <Button className="w-full" variant="outline">Ir a una zona concurrida</Button>
+                    <Button className="w-full" variant="outline" onClick={handleNavigate}>
+                        Ir a una zona concurrida
+                    </Button>
                 </CardContent>
             </Card>
             
@@ -50,7 +61,7 @@ export default function DriverExplorePage() {
                             </Label>
                         </div>
                     </RadioGroup>
-                    <Button className="w-full"><Search className="mr-2"/> Iniciar Modo Destino</Button>
+                    <Button className="w-full" onClick={handleNavigate}><Search className="mr-2"/> Iniciar Modo Destino</Button>
                 </CardContent>
             </Card>
         </div>
