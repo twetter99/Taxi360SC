@@ -16,17 +16,19 @@ export default function UserLayout({
 }) {
   return (
     <RouteGuard allowedRoles={['user']}>
-      <SidebarProvider>
-        <Sidebar>
-          <AppSidebarNav />
-        </Sidebar>
-        <SidebarInset>
-          <AppHeader />
-          <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-            {children}
-          </main>
-        </SidebarInset>
-      </SidebarProvider>
+      <div className="relative mx-auto flex h-screen w-full max-w-md flex-col bg-background">
+        <SidebarProvider>
+          <Sidebar>
+            <AppSidebarNav />
+          </Sidebar>
+          <SidebarInset>
+            <AppHeader />
+            <main className="flex-1 overflow-y-auto bg-muted/40 p-4 md:p-6 lg:p-8">
+              {children}
+            </main>
+          </SidebarInset>
+        </SidebarProvider>
+      </div>
     </RouteGuard>
   );
 }
